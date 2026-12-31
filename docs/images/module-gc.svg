@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-label="GC Algorithms &amp; Collectors">
+  <defs>
+    <linearGradient id="bg-gc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F1430"/>
+      <stop offset="55%" stop-color="#171D44"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="card-gc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#222B59"/>
+      <stop offset="100%" stop-color="#171E42"/>
+    </linearGradient>
+    <linearGradient id="accent-gc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="55%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#F89820"/>
+    </linearGradient>
+    <pattern id="grid-gc" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#818CF8" fill-opacity="0.16"/>
+    </pattern>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#2DD4BF"/>
+    </marker>
+    <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#F89820"/>
+    </marker>
+    <clipPath id="clip-gc">
+      <rect x="0" y="0" width="1200" height="540" rx="20"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#clip-gc)">
+    <rect width="1200" height="540" fill="url(#bg-gc)"/>
+    <rect width="1200" height="540" fill="url(#grid-gc)"/>
+    <rect x="0" y="0" width="1200" height="4" fill="url(#accent-gc)"/>
+
+    <!-- Header -->
+    <g transform="translate(600, 42)" text-anchor="middle">
+      <rect x="-86" y="-16" width="172" height="24" rx="12" fill="#2DD4BF" fill-opacity="0.16" stroke="#2DD4BF" stroke-opacity="0.5"/>
+      <text y="0" font-family="'Cascadia Code','Segoe UI',sans-serif" font-size="11" font-weight="700" letter-spacing="1.2" fill="#5EEAD4">MODULE 02 · CH.4–5</text>
+      <text y="42" font-family="'Segoe UI',-apple-system,Arial,sans-serif" font-size="30" font-weight="800" fill="#F8FAFC">GC Algorithms &amp; Collectors</text>
+    </g>
+
+    <!-- TIER 1: Reachability Analysis -->
+    <g transform="translate(42, 112)">
+      <rect width="1116" height="122" rx="14" fill="url(#card-gc)" stroke="#2DD4BF" stroke-opacity="0.5" stroke-width="1.5"/>
+      <text x="24" y="28" font-family="'Cascadia Code',monospace" font-size="11" font-weight="700" letter-spacing="0.8" fill="#5EEAD4">REACHABILITY ANALYSIS</text>
+      <text x="1092" y="28" text-anchor="end" font-family="'Segoe UI',sans-serif" font-size="11.5" fill="#94A3B8">Strong · Soft · Weak · Phantom · Finalizer</text>
+
+      <!-- GC Roots pill -->
+      <rect x="34" y="48" width="142" height="54" rx="12" fill="#0F766E" fill-opacity="0.4" stroke="#2DD4BF" stroke-width="1.8"/>
+      <text x="105" y="73" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="14.5" font-weight="800" fill="#F0FDFA">GC Roots</text>
+      <text x="105" y="90" text-anchor="middle" font-family="'Cascadia Code',monospace" font-size="10" fill="#99F6E4">Stack · Static · JNI</text>
+
+      <!-- Arrows to live nodes -->
+      <line x1="178" y1="68" x2="262" y2="62" stroke="#2DD4BF" stroke-width="2" marker-end="url(#arr-teal)"/>
+      <line x1="178" y1="84" x2="262" y2="94" stroke="#2DD4BF" stroke-width="2" marker-end="url(#arr-teal)"/>
+      <line x1="312" y1="60" x2="394" y2="60" stroke="#2DD4BF" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+      <line x1="442" y1="66" x2="518" y2="76" stroke="#2DD4BF" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+      <line x1="312" y1="95" x2="394" y2="95" stroke="#2DD4BF" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+      <!-- Live object nodes -->
+      <circle cx="288" cy="60" r="20" fill="#0F766E" fill-opacity="0.5" stroke="#2DD4BF" stroke-width="1.8"/>
+      <text x="288" y="64" text-anchor="middle" font-family="'Cascadia Code',monospace" font-size="11" font-weight="700" fill="#F0FDFA">A</text>
+      <circle cx="288" cy="96" r="15" fill="#0F766E" fill-opacity="0.45" stroke="#38BDF8" stroke-width="1.6"/>
+      <text x="288" y="100" text-anchor="middle" font-family="'Cascadia Code',monospace" font-size="10.5" font-weight="700" fill="#E0F2FE">B</text>
+      <circle cx="420" cy="60" r="19" fill="#0F766E" fill-opacity="0.5" stroke="#2DD4BF" stroke-width="1.8"/>
+      <text x="420" y="64" text-anchor="middle" font-family="'Cascadia Code',monospace" font-size="11" font-weight="700" fill="#F0FDFA">C</text>
+      <circle cx="420" cy="96" r="15" fill="#0F766E" fill-opacity="0.45" stroke="#38BDF8" stroke-width="1.6"/>
+      <text x="420" y="100" text-anchor="middle" font-family="'Cascadia Code',monospace" font-size="10.5" font-weight="700" fill="#E0F2FE">D</text>
+      <circle cx="544" cy="76" r="19" fill="#0F766E" fill-opacity="0.5" stroke="#2DD4BF" stroke-width="1.8"/>
+      <text x="544" y="80" text-anchor="middle" font-family="'Cascadia Code',monospace" font-size="11" font-weight="700" fill="#F0FDFA">E</text>
+
+      <!-- Live label -->
+      <rect x="590" y="63" width="84" height="24" rx="12" fill="#0F766E" fill-opacity="0.3" stroke="#2DD4BF" stroke-opacity="0.5"/>
+      <text x="632" y="79" text-anchor="middle" font-family="'Cascadia Code',monospace" font-size="10.5" font-weight="700" fill="#5EEAD4">LIVE</text>
+
+      <!-- Divider -->
+      <line x1="714" y1="44" x2="714" y2="108" stroke="#475569" stroke-dasharray="4 4"/>
+
+      <!-- Unreachable Garbage Cycle -->
+      <line x1="774" y1="74" x2="860" y2="58" stroke="#F89820" stroke-opacity="0.7" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <line x1="860" y1="58" x2="860" y2="96" stroke="#F89820" stroke-opacity="0.7" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <line x1="860" y1="96" x2="774" y2="74" stroke="#F89820" stroke-opacity="0.7" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+      <circle cx="774" cy="74" r="18" fill="#2E1A12" stroke="#F89820" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <text x="774" y="78" text-anchor="middle" font-family="'Cascadia Code',monospace" font-size="10.5" font-weight="700" fill="#FDBA74">X</text>
+      <circle cx="860" cy="58" r="15" fill="#2E1A12" stroke="#F89820" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <text x="860" y="62" text-anchor="middle" font-family="'Cascadia Code',monospace" font-size="10" font-weight="700" fill="#FDBA74">Y</text>
+      <circle cx="860" cy="96" r="15" fill="#2E1A12" stroke="#F89820" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <text x="860" y="100" text-anchor="middle" font-family="'Cascadia Code',monospace" font-size="10" font-weight="700" fill="#FDBA74">Z</text>
+
+      <!-- Garbage label -->
+      <rect x="920" y="54" width="160" height="44" rx="10" fill="#431407" fill-opacity="0.6" stroke="#F89820" stroke-opacity="0.6"/>
+      <text x="1000" y="73" text-anchor="middle" font-family="'Cascadia Code',monospace" font-size="11.5" font-weight="700" fill="#FDBA74">UNREACHABLE</text>
+      <text x="1000" y="89" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="10.5" fill="#FED7AA">Marked as Garbage</text>
+    </g>
+
+    <!-- TIER 2: 3 GC Algorithm Cards -->
+    <!-- Card 1: Mark-Sweep -->
+    <g transform="translate(42, 254)">
+      <rect width="356" height="148" rx="14" fill="url(#card-gc)" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5"/>
+      <text x="22" y="30" font-family="'Segoe UI',sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">Mark-Sweep</text>
+      <text x="334" y="30" text-anchor="end" font-family="'Cascadia Code',monospace" font-size="10.5" fill="#7DD3FC">FAST</text>
+      <!-- Memory blocks with gaps -->
+      <g transform="translate(22, 50)">
+        <rect width="312" height="48" rx="8" fill="#0F172A" stroke="#334155"/>
+        <rect x="8" y="8" width="46" height="32" rx="5" fill="#0EA5E9" fill-opacity="0.65"/>
+        <rect x="62" y="8" width="38" height="32" rx="5" fill="none" stroke="#64748B" stroke-dasharray="3 3"/>
+        <rect x="108" y="8" width="52" height="32" rx="5" fill="#0EA5E9" fill-opacity="0.65"/>
+        <rect x="168" y="8" width="44" height="32" rx="5" fill="none" stroke="#64748B" stroke-dasharray="3 3"/>
+        <rect x="220" y="8" width="42" height="32" rx="5" fill="#0EA5E9" fill-opacity="0.65"/>
+        <rect x="270" y="8" width="34" height="32" rx="5" fill="none" stroke="#64748B" stroke-dasharray="3 3"/>
+      </g>
+      <text x="22" y="124" font-family="'Segoe UI',sans-serif" font-size="12" fill="#94A3B8">No moving overhead · Leaves fragmentation</text>
+    </g>
+
+    <!-- Card 2: Mark-Compact -->
+    <g transform="translate(422, 254)">
+      <rect width="356" height="148" rx="14" fill="url(#card-gc)" stroke="#F89820" stroke-opacity="0.55" stroke-width="1.5"/>
+      <text x="22" y="30" font-family="'Segoe UI',sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">Mark-Compact</text>
+      <text x="334" y="30" text-anchor="end" font-family="'Cascadia Code',monospace" font-size="10.5" fill="#FDBA74">OLD GEN</text>
+      <!-- Memory blocks packed left -->
+      <g transform="translate(22, 50)">
+        <rect width="312" height="48" rx="8" fill="#0F172A" stroke="#334155"/>
+        <rect x="8" y="8" width="46" height="32" rx="5" fill="#F89820" fill-opacity="0.8"/>
+        <rect x="60" y="8" width="52" height="32" rx="5" fill="#F89820" fill-opacity="0.8"/>
+        <rect x="118" y="8" width="42" height="32" rx="5" fill="#F89820" fill-opacity="0.8"/>
+        <rect x="168" y="8" width="136" height="32" rx="5" fill="#1E293B" fill-opacity="0.45" stroke="#475569" stroke-dasharray="4 3"/>
+        <text x="236" y="29" text-anchor="middle" font-family="'Cascadia Code',monospace" font-size="10.5" fill="#94A3B8">Contiguous Free</text>
+      </g>
+      <text x="22" y="124" font-family="'Segoe UI',sans-serif" font-size="12" fill="#94A3B8">Zero fragmentation · Slower compaction</text>
+    </g>
+
+    <!-- Card 3: Mark-Copy -->
+    <g transform="translate(802, 254)">
+      <rect width="356" height="148" rx="14" fill="url(#card-gc)" stroke="#2DD4BF" stroke-opacity="0.55" stroke-width="1.5"/>
+      <text x="22" y="30" font-family="'Segoe UI',sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">Mark-Copy</text>
+      <text x="334" y="30" text-anchor="end" font-family="'Cascadia Code',monospace" font-size="10.5" fill="#5EEAD4">YOUNG GEN</text>
+      <!-- From -> To -->
+      <g transform="translate(22, 50)">
+        <rect width="132" height="48" rx="8" fill="#0F172A" stroke="#475569"/>
+        <text x="66" y="16" text-anchor="middle" font-family="'Cascadia Code',monospace" font-size="9.5" fill="#94A3B8">FROM</text>
+        <rect x="10" y="22" width="32" height="18" rx="4" fill="#2DD4BF" fill-opacity="0.7"/>
+        <rect x="48" y="22" width="32" height="18" rx="4" fill="none" stroke="#64748B" stroke-dasharray="2 2"/>
+        <rect x="86" y="22" width="36" height="18" rx="4" fill="#2DD4BF" fill-opacity="0.7"/>
+
+        <line x1="138" y1="24" x2="174" y2="24" stroke="#2DD4BF" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+        <rect x="180" y="0" width="132" height="48" rx="8" fill="#0F172A" stroke="#2DD4BF" stroke-opacity="0.65"/>
+        <text x="246" y="16" text-anchor="middle" font-family="'Cascadia Code',monospace" font-size="9.5" fill="#5EEAD4">TO</text>
+        <rect x="190" y="22" width="32" height="18" rx="4" fill="#2DD4BF" fill-opacity="0.85"/>
+        <rect x="228" y="22" width="36" height="18" rx="4" fill="#2DD4BF" fill-opacity="0.85"/>
+      </g>
+      <text x="22" y="124" font-family="'Segoe UI',sans-serif" font-size="12" fill="#94A3B8">Clean &amp; fast · Uses 2x Survivor space</text>
+    </g>
+
+    <!-- TIER 3: Collectors Evolution -->
+    <g transform="translate(42, 422)">
+      <rect width="1116" height="90" rx="14" fill="#151B3D" stroke="#6366F1" stroke-opacity="0.48" stroke-width="1.5"/>
+      <text x="24" y="26" font-family="'Cascadia Code',monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#A5B4FC">COLLECTOR EVOLUTION</text>
+
+      <!-- Serial -->
+      <rect x="24" y="34" width="214" height="44" rx="10" fill="#1E2650" stroke="#64748B"/>
+      <text x="131" y="53" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="13.5" font-weight="700" fill="#E2E8F0">Serial</text>
+      <text x="131" y="69" text-anchor="middle" font-family="'Cascadia Code',monospace" font-size="9.5" fill="#94A3B8">Single Thread · STW</text>
+
+      <line x1="244" y1="56" x2="274" y2="56" stroke="#F89820" stroke-width="2" marker-end="url(#arr-org)"/>
+
+      <!-- Parallel -->
+      <rect x="280" y="34" width="214" height="44" rx="10" fill="#1E2650" stroke="#38BDF8" stroke-opacity="0.6"/>
+      <text x="387" y="53" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="13.5" font-weight="700" fill="#BAE6FD">Parallel</text>
+      <text x="387" y="69" text-anchor="middle" font-family="'Cascadia Code',monospace" font-size="9.5" fill="#7DD3FC">Throughput First (JDK 8)</text>
+
+      <line x1="500" y1="56" x2="530" y2="56" stroke="#F89820" stroke-width="2" marker-end="url(#arr-org)"/>
+
+      <!-- CMS -->
+      <rect x="536" y="34" width="214" height="44" rx="10" fill="#1E2650" stroke="#A78BFA" stroke-opacity="0.65"/>
+      <text x="643" y="53" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="13.5" font-weight="700" fill="#DDD6FE">CMS</text>
+      <text x="643" y="69" text-anchor="middle" font-family="'Cascadia Code',monospace" font-size="9.5" fill="#C4B5FD">Low Latency · Concurrent</text>
+
+      <line x1="756" y1="56" x2="786" y2="56" stroke="#F89820" stroke-width="2" marker-end="url(#arr-org)"/>
+
+      <!-- G1 Regions (Highlighted) -->
+      <rect x="792" y="34" width="300" height="44" rx="11" fill="#2A1D15" stroke="#F89820" stroke-width="2"/>
+      <!-- Mini 3x2 Region Grid Icon -->
+      <g transform="translate(808, 43)">
+        <rect x="0" y="0" width="10" height="10" rx="2" fill="#2DD4BF"/>
+        <rect x="13" y="0" width="10" height="10" rx="2" fill="#38BDF8"/>
+        <rect x="26" y="0" width="10" height="10" rx="2" fill="#F89820"/>
+        <rect x="0" y="13" width="10" height="10" rx="2" fill="#F89820"/>
+        <rect x="13" y="13" width="10" height="10" rx="2" fill="#A78BFA"/>
+        <rect x="26" y="13" width="10" height="10" rx="2" fill="#2DD4BF"/>
+      </g>
+      <text x="858" y="54" font-family="'Segoe UI',sans-serif" font-size="14.5" font-weight="800" fill="#FEF3C7">G1 Regions</text>
+      <text x="858" y="70" font-family="'Cascadia Code',monospace" font-size="9.8" fill="#FDBA74">Predictable Pause · JDK 9+ Default</text>
+    </g>
+
+    <rect x="1" y="1" width="1198" height="538" rx="19" fill="none" stroke="#6366F1" stroke-opacity="0.32" stroke-width="2"/>
+  </g>
+</svg>
